@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnSphere - Learn Without Limits</title>
+    <link rel="stylesheet" href="styles.css">
+<script type="text/javascript" src="https://gc.kes.v2.scr.kaspersky-labs.com/7EA5E9BB-55E1-4C31-9C21-4943DDFED2E4/main.js?attr=_xwIvPth_y-ANExSp20HsTueg98GaHPCZcLAALq_XBLcBB-Jf4xnUNaIW9LIqDhdomAhGDQHSqOU5yTr3RsopCc3sOh_Dcc6LlwQlekdAnKwwDpZUOUFYkRa9l6VZovjpqW05ZxCC8s2m6Ni3gQUV1rj4Zaw2lJ3mu3CmgN7ORB27qOlOWGtixzz0RmXFAE88wR2xYWQtGHOTbxheRZF8-hZKXHNpDlESIpRIetdgDBXAJD8CGqegldIqTSIfiY94oixNfB3_k1nyGVcZxb7UcIyo-hSKPVaWeADPiPJOuXkSg8sdfeT9lOL1Y9zYqdQsrr5Tg9PI3eTaZ0704VxbtGQLjTGopVuSMLufKmSkOp6C1964Mh7o2lv5lNpwLVbBxHBQZdnj-g711Gxi8sm0zIYfRnFzuZ8riefk8TlPZODKSI479c54oNziqLDiufAVDr653ANEeUWldx_n95lXvxX5ObUggwbpWDSRFoY8ElyJnLlvnOjw-g2kgdCMGkyx-bXcg1vQEy-3ZuNYVQft1zdoZ7Ex8sBLUW-wKSvw2VDgsu3BymmUjT6PoIU55TR6k0f8lMyBSkyH8i5RVboJd3yKYPC0gAOIarYIE4wNOKtNR6bF28sDNqkh4vUO2xewPgpdGdPq5kIEUL6uGlEpUchKKr0x_KKnuyQFJJm0setIC56Yxw1hOcI2piRXSE7HGc8vL6Bxoi8iDOQ7ko-evHcLLMxfAWFfPeQxDzrEvdB9wZtI08Od1KVEHau0m89-ZLnu5NfQScF9vL_PpHWIjnVi62Iy9E1_VcYwH4v_vzB_MhmDQZcLIojiv9YtD38MWegNkV2NvicirD0840peCohV0D0DsMzakzvnE_7_ChMFu-0UB5CsS2wCu9KjtdbQP86GZRpO09hsaZALJisPov70Lo3tbfsMdxZXbOcNEj98owwN5R8Jds5vw4czpNtvC8KLeLgeKOjB3K7lBQaPuZYJaTS5UqsIznRYzLlVNrcwJZkjop1QnfSnCT24bBk9cdK3esesbGY6UGjoPYJ6VGQB0x_14yjQY2bWnZUSxFI1kSu8Apyn40Eb3IgwFgKruOEYmR8kZAgBqbcqLgIBzabgldobrhKRHXvBw23pxU-iKnlnZAf70Oc755XHYHDc8Ln78ZUnyH2-eT1nxFtjjj4CRFJGq_aBKz3ggTPX5y-68kGHHAvrH-fFVw8xU7kuW6RBydLGCO6KoacmV6n2nOK8R77_499Tsf8eHji8EWa8bahOKRPwGIoeENDJ3mdggRCzQ-n1Vm6yxTg8C7XRxTxoQoIi3ZAKUWWIy7KtlB6kppm7G7CaWO6Q9a8ZvPjOj7Y4nf1oXIQTJl_Ag-3hb6xuwRMr58ePwTfPmtVVlxvWGCo_86QoxiGuF-CF7cmJNvogdgY9rZKM_xR_5VGYuJYVmgFoIdcOlVJVGaJ9sqCsOaEoZ2VVEZmh6rXxl5arf3ON7uQcpa1-RzQfbkIyQ7y1TwnolEGx34Ju0gsO41Jozb0e0Fg5VR1Ysj-Z09RigtOxS10U8OZ3T2ep6SabaRkpwPjy30ArewVVkoZJ7Z6072hAWbDYJb3tssNpKJlrN-1IiO3AiTUYowCMhxkyaMQsIJNLk5RDwfdFoQ95SEtq5ZiK6xBD3RsMszqOk_lsPuiCC_fTg-qfZm5aj7vGA" nonce="e09358b39cdfbca94d763199c016a2be" charset="UTF-8"></script></head>
+<body>
+    <!-- Success Toast -->
+    <div id="successToast" class="success-toast hidden">
+        <div class="toast-content">
+            <div class="toast-indicator"></div>
+            <p id="toastMessage"></p>
+        </div>
+    </div>
+
+    <!-- Dark Mode Toggle -->
+    <button id="darkModeToggle" class="dark-mode-toggle">
+        <svg id="sunIcon" class="icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg id="moonIcon" class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-left">
+                    <div class="logo" onclick="showHomePage()">
+                        <span class="logo-icon">⟐</span>
+                        <span class="logo-text">LearnSphere</span>
+                    </div>
+                    <button id="exploreBtn" class="explore-btn">
+                        Explore
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    
+                    <div class="search-container desktop-only">
+                        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input type="text" id="searchInput" placeholder="Search courses, skills..." />
+                        
+                        <!-- Search Suggestions Dropdown -->
+                        <div id="searchSuggestions" class="search-suggestions hidden"></div>
+                    </div>
+                </div>
+                
+                <div class="nav-right desktop-only">
+                    <!-- <button class="nav-link">Degrees</button>
+                    <button class="nav-link">Careers</button> -->
+                    <button id="myLearningBtn" class="nav-link-primary hidden">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                        My Learning
+                    </button>
+                    <button id="userGreeting" class="nav-link-primary hidden"></button>
+                    <button id="loginBtn" class="nav-link">Log In</button>
+                    <button id="joinBtn" class="join-btn">Join for Free</button>
+                </div>
+                
+                <button id="mobileMenuBtn" class="mobile-menu-btn mobile-only">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu hidden">
+            <div class="search-container mobile-search">
+                <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" id="mobileSearchInput" placeholder="Search courses..." />
+            </div>
+            <div class="mobile-menu-links">
+                <button id="mobileLearningBtn" class="mobile-menu-link hidden">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    My Learning
+                </button>
+                <!-- <button class="mobile-menu-link" onclick="scrollToSection('degrees')">Degrees</button>
+                <button class="mobile-menu-link">Careers</button> -->
+                <button id="mobileLoginBtn" class="mobile-menu-link">Log In</button>
+                <button id="mobileJoinBtn" class="mobile-join-btn">Join for Free</button>
+            </div>
+        </div>
+
+        <!-- Category Dropdown -->
+        <div id="categoryDropdown" class="category-dropdown hidden">
+            <div class="category-grid" id="categoryGrid"></div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Learn without limits</h1>
+                    <p class="hero-description">Start, switch, or advance your career with more than 5,000 courses, Professional Certificates, and degrees from world-class universities and companies.</p>
+                    <div class="hero-buttons">
+                        <button id="heroJoinBtn" class="hero-btn-primary">Join for Free</button>
+                        <button  onclick="openBusinessModal()" id="heroBusinessBtn" class="hero-btn-secondary">Try for Business</button>
+                    </div>
+                </div>
+                <div class="hero-illustration desktop-only">
+                    <div class="illustration-glow"></div>
+                    <svg class="illustration-icon" width="300" height="300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partners Marquee -->
+        <section class="partners-section">
+            <p class="partners-text">We collaborate with <strong>275+ leading universities and companies</strong></p>
+            <div class="marquee-container">
+                <div class="marquee" id="partnersMarquee"></div>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section class="courses-section">
+            <div class="courses-container">
+                <!-- Category Filter -->
+                <div class="category-filter">
+                    <svg class="filter-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                    </svg>
+                    <div class="category-buttons" id="categoryButtons"></div>
+                </div>
+
+                <h2 class="courses-title" id="coursesTitle">Most Popular Certificates</h2>
+
+                <!-- Courses Grid -->
+                <div class="courses-grid" id="coursesGrid"></div>
+
+                <!-- No Results -->
+                <div id="noResults" class="no-results hidden">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    <p>No courses found. Try adjusting your search or filters.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard hidden">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">My Learning Dashboard</h1>
+                <p class="dashboard-subtitle">Welcome back, <span id="dashboardUsername"></span>! Continue your learning journey.</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                        <h3>Enrolled Courses</h3>
+                    </div>
+                    <p class="stat-value" id="enrolledCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                        <h3>Avg Progress</h3>
+                    </div>
+                    <p class="stat-value" id="avgProgress">0%</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        <h3>Wishlist</h3>
+                    </div>
+                    <p class="stat-value" id="wishlistCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="8" r="7"></circle>
+                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                        </svg>
+                        <h3>Completed</h3>
+                    </div>
+                    <p class="stat-value" id="completedCount">0</p>
+                </div>
+            </div>
+
+            <!-- Enrolled Courses -->
+            <div id="enrolledSection" class="dashboard-section hidden">
+                <h2 class="section-title">Continue Learning</h2>
+                <div class="courses-grid" id="enrolledCoursesGrid"></div>
+            </div>
+
+            <!-- Wishlist -->
+            <div id="wishlistSection" class="dashboard-section hidden">
+                <h2 class="section-title">Wishlist (<span id="wishlistTotal">0</span>)</h2>
+                <div class="courses-grid" id="wishlistCoursesGrid"></div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyDashboard" class="empty-dashboard">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <h3>No courses enrolled yet</h3>
+                <p>Start learning by enrolling in a course!</p>
+                <button onclick="showHomePage()" class="browse-btn">Browse Courses</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>LearnSphere</h4>
+                <a href="#">About</a>
+                <a href="#">What We Offer</a>
+                <a href="#">Leadership</a>
+            </div>
+            <div class="footer-column">
+                <h4>Community</h4>
+                <a href="#">Learners</a>
+                <a href="#">Partners</a>
+                <a href="#">Developers</a>
+            </div>
+            <div class="footer-column">
+                <h4>More</h4>
+                <a href="#">Terms</a>
+                <a href="#">Privacy</a>
+                <a href="#">Help</a>
+            </div>
+            <div class="footer-column">
+                <h4>Connect</h4>
+                <a href="#">Blog</a>
+                <a href="#">Contact</a>
+                <a href="#">Support</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 LearnSphere Inc. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Log In to LearnSphere</h3>
+                <button class="modal-close" onclick="closeLoginModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="loginForm" class="modal-form">
+                <div class="form-group">
+                    <label>User ID</label>
+                    <input type="text" name="userId" required />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required />
+                </div>
+                <button type="submit" class="form-submit">Log In</button>
+                <p class="form-footer">
+                    Don't have an account? <button type="button" onclick="switchToRegister()" class="form-link">Register here</button>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Join LearnSphere</h3>
+                <button class="modal-close" onclick="closeRegisterModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="registerForm" class="modal-form">
+                <div class="form-group">
+                    <label>User ID</label>
+                    <input type="text" name="userId" required />
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required />
+                </div>
+                <button type="submit" class="form-submit">Create Account</button>
+                <p class="form-footer">
+                    Already have an account? <button type="button" onclick="switchToLogin()" class="form-link">Log in here</button>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Course Modal -->
+    <div id="courseModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="courseModalTitle"></h3>
+                <button class="modal-close" onclick="closeCourseModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="course-modal-body">
+                <div class="course-modal-image" id="courseModalImage"></div>
+                <div class="course-modal-details">
+                    <div class="detail-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="8" r="7"></circle>
+                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                        </svg>
+                        <div>
+                            <p class="detail-label">Partner</p>
+                            <p class="detail-value" id="courseModalPartner"></p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                        <div>
+                            <p class="detail-label">Rating</p>
+                            <p class="detail-value" id="courseModalRating"></p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <div>
+                            <p class="detail-label">Duration</p>
+                            <p class="detail-value" id="courseModalDuration"></p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                        <div>
+                            <p class="detail-label">Level</p>
+                            <p class="detail-value" id="courseModalLevel"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-modal-section">
+                    <h4>About this course</h4>
+                    <p id="courseModalDescription"></p>
+                </div>
+                <div class="course-modal-section">
+                    <h4>What you'll learn</h4>
+                    <div class="course-modal-skills" id="courseModalSkills"></div>
+                </div>
+                <div class="course-modal-footer">
+                    <div>
+                        <p class="detail-label">Price</p>
+                        <p class="course-modal-price" id="courseModalPrice">Free</p>
+                    </div>
+                    <button id="enrollBtn" class="enroll-btn">Enroll Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
